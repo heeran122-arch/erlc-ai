@@ -1,0 +1,35 @@
+{"text":"Design a sheriff patrol SUV livery with dark navy doors, white body, gold lettering, and unit 214.","label":"livery"}
+{"text":"Make a clean police vehicle side graphic with department text and badge placement.","label":"livery"}
+{"text":"Create a stealth black and charcoal highway patrol livery with subtle reflective markings.","label":"livery"}
+{"text":"Plan a high visibility fire department truck design using red and white panels.","label":"livery"}
+{"text":"Help me lay out door seals, unit numbers, hood text, and rear markings for a police car.","label":"livery"}
+{"text":"Create an original police uniform shirt design for a Roblox roleplay game.","label":"clothing"}
+{"text":"How should I make a firefighter jacket texture for my Roblox character?","label":"clothing"}
+{"text":"Plan a clothing template with department name, rank patch, and sleeve details.","label":"clothing"}
+{"text":"Help me design original EMS pants and a matching uniform top.","label":"clothing"}
+{"text":"Explain how to place graphics on a Roblox classic shirt template.","label":"clothing"}
+{"text":"Help me script emergency light patterns for a vehicle in my own Roblox experience.","label":"els"}
+{"text":"Make a safe Luau system that switches my patrol car lights between preset modes.","label":"els"}
+{"text":"How can I organize siren and light controls for an authorized roleplay vehicle?","label":"els"}
+{"text":"Plan a modular emergency lighting setup with light groups and flash patterns.","label":"els"}
+{"text":"Debug my Roblox emergency light script that does not change the light state.","label":"els"}
+{"text":"Create a delivery job with pickup, dropoff, reward, and a mission timer.","label":"delivery"}
+{"text":"Plan a route with three delivery stops and a payout for my Roblox game.","label":"delivery"}
+{"text":"How do I validate a delivery mission request on the server?","label":"delivery"}
+{"text":"Design a package delivery job loop with checkpoints and completion rewards.","label":"delivery"}
+{"text":"Help me add a delivery van job to my roleplay experience.","label":"delivery"}
+{"text":"Write a Luau function that checks whether a player has enough in-game cash.","label":"luau"}
+{"text":"Why does my Roblox script say attempt to index nil?","label":"luau"}
+{"text":"Explain RemoteEvents and server-side validation in Roblox Luau.","label":"luau"}
+{"text":"Fix this table loop in my Roblox Lua code.","label":"luau"}
+{"text":"How do I make a ModuleScript return a reusable vehicle configuration?","label":"luau"}
+{"text":"How do I publish and test my own Roblox experience in Studio?","label":"roblox_studio"}
+{"text":"Explain how to organize folders and scripts for a vehicle system in Roblox Studio.","label":"roblox_studio"}
+{"text":"My Roblox Studio place is not saving. What should I check?","label":"roblox_studio"}
+{"text":"How do I create a model and set its primary part in Studio?","label":"roblox_studio"}
+{"text":"Help me structure a new roleplay game project in Roblox Studio.","label":"roblox_studio"}
+{"text":"What features should an ERLC-inspired roleplay game include?","label":"general"}
+{"text":"Explain how to plan a roleplay department without copying another group's branding.","label":"general"}
+{"text":"Give me a checklist for testing a Roblox roleplay update.","label":"general"}
+{"text":"How should I document vehicle assets for my game project?","label":"general"}
+{"text":"Help me plan the next development milestone for my Roblox project.","label":"general"}
