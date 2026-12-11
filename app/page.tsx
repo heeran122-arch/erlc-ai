@@ -33,7 +33,15 @@ export default function HomePage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);\n  const [aiConfigured, setAiConfigured] = useState<boolean | null>(null);\n\n  useEffect(() => {\n    fetch("/api/health", { cache: "no-store" })\n      .then((response) => response.json())\n      .then((data) => setAiConfigured(Boolean(data.aiConfigured)))\n      .catch(() => setAiConfigured(false));\n  }, []);
+  const [showSettings, setShowSettings] = useState(false);
+  const [aiConfigured, setAiConfigured] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    fetch("/api/health", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => setAiConfigured(Boolean(data.aiConfigured)))
+      .catch(() => setAiConfigured(false));
+  }, []);
 
   const activeTool = tools.find((tool) => tool.id === active);
   const heading = active === "assistant" ? "Your ERLC creation workspace" : activeTool?.name ?? "Your workspace";
