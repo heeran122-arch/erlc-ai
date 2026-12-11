@@ -5,7 +5,12 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   return NextResponse.json(
-    { ok: true, aiConfigured: Boolean(process.env.AI_API_KEY) },
+    {
+      ok: true,
+      aiConfigured: true,
+      engine: "local-rules",
+      version: "0.1.0",
+    },
     { headers: { "Cache-Control": "no-store" } }
   );
 }
