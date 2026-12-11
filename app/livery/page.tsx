@@ -101,7 +101,7 @@ export default function LiveryPage() {
             </div>
             <label style={{ display: "grid", gap: 7, color: "#b9c6d9", fontSize: 13 }}>Markings, separated by commas<textarea value={markings} onChange={e=>setMarkings(e.target.value)} rows={2} placeholder="POLICE, EMERGENCY 911, K9" style={{...fieldStyle,resize:"vertical"}}/></label>
             <label style={{ display: "grid", gap: 7, color: "#b9c6d9", fontSize: 13 }}>Badge / logo use<select value={logoUsage} onChange={e=>setLogoUsage(e.target.value)} style={fieldStyle}><option value="original">Original badge</option><option value="licensed">Logo I have permission to use</option><option value="none">No logo</option></select></label>
-            <button disabled={busy} type="submit" style={{ border:0,borderRadius:11,padding:"13px 16px",background:"#4779e8",color:"white",fontWeight:700,fontSize:14,display:"flex",justifyContent:"center",alignItems:"center",gap:9,opacity:busy?.7:1,cursor:busy?"wait":"pointer" }}><WandSparkles size={17}/>{busy?"Generating plan...":"Generate livery plan"}</button>
+            <button disabled={busy} type="submit" style={{ border:0,borderRadius:11,padding:"13px 16px",background:"#4779e8",color:"white",fontWeight:700,fontSize:14,display:"flex",justifyContent:"center",alignItems:"center",gap:9,opacity:busy ? 0.7 : 1,cursor:busy?"wait":"pointer" }}><WandSparkles size={17}/>{busy?"Generating plan...":"Generate livery plan"}</button>
             {error && <p role="alert" style={{color:"#ff9a9a",fontSize:13,margin:0}}>{error}</p>}
           </form>
 
@@ -114,7 +114,7 @@ export default function LiveryPage() {
                 <path d="M104 176 L626 176 L638 195 L78 195 Z" fill={secondary}/>
                 <path d="M100 198 L634 198 L638 210 L82 210 Z" fill={accent}/>
                 <path d="M248 145 L248 190 M425 145 L425 190" stroke="#26354b" strokeWidth="4"/>
-                <text x="337" y="169" textAnchor="middle" fontSize="22" fontWeight="800" fill={primary===" #ffffff"?"#111":"#15243a"}>{department.toUpperCase() || "DEPARTMENT"}</text>
+                <text x="337" y="169" textAnchor="middle" fontSize="22" fontWeight="800" fill={primary==="#FFFFFF"?"#111":"#15243a"}>{department.toUpperCase() || "DEPARTMENT"}</text>
                 <text x="338" y="190" textAnchor="middle" fontSize="11" fontWeight="700" fill={primary}>{markings.split(",")[0]?.trim().toUpperCase() || "FLEET"}</text>
                 <text x="550" y="169" textAnchor="middle" fontSize="18" fontWeight="900" fill={primary}>{unitNumber.toUpperCase()}</text>
                 <circle cx="190" cy="216" r="38" fill="#0a0f18" stroke="#65748a" strokeWidth="6"/><circle cx="190" cy="216" r="15" fill="#9aa9bd"/>
