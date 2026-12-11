@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Activity, ArrowRight, ArrowUp, Bot, CarFront, Check, ChevronDown,
   CircleHelp, Clock3, Code2, Command, Lightbulb,
@@ -33,7 +33,7 @@ export default function HomePage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);\n  const [aiConfigured, setAiConfigured] = useState<boolean | null>(null);\n\n  useEffect(() => {\n    fetch("/api/health", { cache: "no-store" })\n      .then((response) => response.json())\n      .then((data) => setAiConfigured(Boolean(data.aiConfigured)))\n      .catch(() => setAiConfigured(false));\n  }, []);
 
   const activeTool = tools.find((tool) => tool.id === active);
   const heading = active === "assistant" ? "Your ERLC creation workspace" : activeTool?.name ?? "Your workspace";
@@ -104,7 +104,7 @@ export default function HomePage() {
             <button className="icon-button mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={20}/></button>
             <div className="breadcrumb">Workspace <span>/</span> <strong>{active === "assistant" ? "AI Assistant" : activeTool?.name}</strong></div>
           </div>
-          <div className="topbar-right"><div className="status-pill"><span/> Workspace ready</div><button className="help-button" onClick={() => setShowSettings(true)}><CircleHelp size={17}/><span>Help</span></button></div>
+          <div className="topbar-right"><div className={`status-pill ${aiConfigured ? "connected" : "needs-setup"}`}><span/> {aiConfigured === null ? "Checking setup" : aiConfigured ? "AI connected" : "AI setup needed"}</div><button className="help-button" onClick={() => setShowSettings(true)}><CircleHelp size={17}/><span>Help</span></button></div>
         </header>
 
         <div className="content-wrap">
