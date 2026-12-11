@@ -1,41 +1,51 @@
+import { searchERLCKnowledge } from "./erlc-knowledge";
+
 export type ERLCTool = "assistant" | "clothing" | "els" | "livery" | "delivery" | "developer";
 
 export type EngineResult = {
   reply: string;
   intent: string;
   confidence: number;
-  source: "local-rules";
+  source: "local-rules+knowledge";
 };
 
 const topics: Array<{ intent: string; keywords: string[]; response: string }> = [
   {
     intent: "clothing",
-    keywords: ["clothing", "uniform", "shirt", "pants", "outfit", "apparel"],
-    response: "Clothing Studio\n\nI can help plan a Roblox uniform. Start with the department or organization, shirt and pants colors, badge or patch placement, and whether you need a classic clothing template or a visual concept. I can prepare a design specification, but the exported template still needs to be checked in Roblox before use.",
+    keywords: ["clothing", "uniform", "shirt", "pants", "outfit", "apparel", "template"],
+    response: "Clothing Studio\n\nI can help plan an original Roblox clothing asset. Tell me whether you need a shirt or pants design, the department or theme, colors, and patch placement. We can prepare the template brief and a preview checklist.",
   },
   {
     intent: "els",
     keywords: ["els", "lightbar", "light bar", "emergency lights", "siren lights", "lighting pattern"],
-    response: "ELS Studio\n\nI can help design an emergency-lighting concept for your own Roblox experience. Tell me the vehicle type, light colors, equipment locations, and the style you want. I can turn that into a clear pattern plan or Luau implementation outline. I cannot inspect or modify ER:LC's private systems.",
+    response: "ELS Studio\n\nI can help plan emergency-light visuals for a Roblox experience you own or are authorized to edit. Tell me the vehicle type, fixture locations, colors, and desired visual pattern. I can turn that into a structured implementation plan.",
   },
   {
     intent: "livery",
     keywords: ["livery", "vehicle skin", "car design", "fleet design", "decals", "wrap"],
-    response: "Livery Studio\n\nLet's define the fleet design: vehicle make or type, department name, primary and secondary colors, door markings, unit number format, and any permitted logos. I can create a structured livery brief and placement guide. Use only artwork and logos you have permission to use.",
+    response: "Livery Studio\n\nLet's define the vehicle, department, primary and secondary colors, door and hood markings, unit number format, and permitted logos. I can create a structured livery brief and placement guide.",
   },
   {
     intent: "delivery",
     keywords: ["delivery", "route", "drop off", "drop-off", "package", "mission"],
-    response: "Delivery Studio\n\nI can build a delivery mission plan with a start point, destinations, objectives, time limits, rewards, and optional story events. Share the map or area you are designing for and I can format the mission into steps suitable for your own Roblox experience.",
+    response: "Delivery Studio\n\nI can structure a delivery mission with an eligible vehicle, pickup point, ordered destinations, objectives, reward rules, and completion conditions. Tell me the map area and mission style.",
   },
   {
     intent: "developer",
-    keywords: ["lua", "luau", "script", "roblox studio", "code", "bug", "error"],
-    response: "Developer Studio\n\nI can help with Roblox Studio and Luau. Send the script, the exact error, and where the script is located (ServerScriptService, StarterPlayerScripts, a Tool, or another location). I will explain the fix and identify what needs testing in Studio.",
+    keywords: ["lua", "luau", "script", "roblox studio", "code", "bug", "error", "debug"],
+    response: "Developer Studio\n\nI can help with Roblox Studio and Luau. Share the relevant script, exact error, and where the script is located. We'll trace the issue and identify a safe fix to test in Studio.",
   },
 ];
 
 const clean = (value: string) => value.toLowerCase().replace(/\s+/g, " ").trim();
+
+function formatKnowledge(query: string): string {
+  const matches = searchERLCKnowledge(query, 2);
+  if (!matches.length) return "";
+  return "\n\nRelevant ERLC AI knowledge:\n" + matches.map(({ entry }) =>
+    `\n**${entry.title}**\n${entry.summary}\n${entry.steps.map((step, index) => `${index + 1}. ${step}`).join("\n")}${entry.cautions?.length ? "\nNotes: " + entry.cautions.join(" ") : ""}`
+  ).join("\n");
+}
 
 export function runERLCEngine(input: {
   message: string;
@@ -46,10 +56,10 @@ export function runERLCEngine(input: {
 
   if (!message) {
     return {
-      reply: "I'm ERLC AI's local prototype engine. Tell me what you want to create or build.",
+      reply: "I'm ERLC AI's local prototype. Tell me what you want to create, troubleshoot, or plan.",
       intent: "empty",
       confidence: 1,
-      source: "local-rules",
+      source: "local-rules+knowledge",
     };
   }
 
@@ -60,27 +70,46 @@ export function runERLCEngine(input: {
 
   if (match) {
     return {
-      reply: match.response,
+      reply: match.response + formatKnowledge(message),
       intent: match.intent,
-      confidence: 0.72,
-      source: "local-rules",
+      confidence: 0.78,
+      source: "local-rules+knowledge",
+    };
+  }
+
+  if (selectedTool === "developer") {
+    return {
+      reply: "Developer Studio: describe the Roblox Studio feature or paste the Luau error and the relevant code. I can help reason through it, but code must be tested in Studio." + formatKnowledge(message),
+      intent: "developer",
+      confidence: 0.5,
+      source: "local-rules+knowledge",
     };
   }
 
   if (selectedTool) {
     const label = selectedTool.charAt(0).toUpperCase() + selectedTool.slice(1);
     return {
-      reply: `${label} Studio is ready. Describe the asset or feature you want, its style, and where you plan to use it. I will turn the details into a structured starting plan. This prototype uses local rules and does not yet generate files or images.`,
+      reply: `${label} Studio is selected. Describe the asset or feature, its style, and where you plan to use it.` + formatKnowledge(message),
       intent: selectedTool,
-      confidence: 0.45,
-      source: "local-rules",
+      confidence: 0.5,
+      source: "local-rules+knowledge",
+    };
+  }
+
+  const knowledge = formatKnowledge(message);
+  if (knowledge) {
+    return {
+      reply: "I found relevant information in the local ERLC knowledge base." + knowledge,
+      intent: "knowledge_lookup",
+      confidence: 0.62,
+      source: "local-rules+knowledge",
     };
   }
 
   return {
-    reply: "I'm ERLC AI's first local engine prototype. I can currently recognize requests about Roblox clothing, ELS concepts, vehicle liveries, delivery missions, and Luau development. Pick a studio or tell me which of those you are working on. This version runs on our own rules and knowledge code; it is not a trained language model yet.",
+    reply: "I'm ERLC AI's local prototype. I currently have curated starter knowledge for Roblox Studio setup and debugging, clothing planning, emergency-lighting concepts, vehicle liveries, delivery mission design, and vehicle catalog structure. Ask about one of those topics or choose a studio. This is a local rules-and-retrieval engine, not yet a trained language model.",
     intent: "general",
-    confidence: 0.35,
-    source: "local-rules",
+    confidence: 0.4,
+    source: "local-rules+knowledge",
   };
 }
