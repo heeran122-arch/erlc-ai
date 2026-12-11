@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { runERLCEngine, type ERLCTool } from "../../../../lib/erlc-engine";
+import { runERLCEngine, type ERLCTool } from "../../../lib/erlc-engine";
 
 export const runtime = "nodejs";
 
