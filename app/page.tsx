@@ -1,12 +1,10 @@
 "use client";
 
- "use client";
-
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
   Activity, ArrowRight, ArrowUp, Bot, CarFront, Check, ChevronDown,
-  CircleHelp, Clock3, Code2, Command, FileImage, FolderOpen, Lightbulb,
-  Menu, MessageSquare, Package, Plus, Search, Settings2, ShieldCheck,
+  CircleHelp, Clock3, Code2, Command, Lightbulb,
+  Menu, MessageSquare, Package, Plus, Settings2, ShieldCheck,
   Shirt, Sparkles, WandSparkles, X
 } from "lucide-react";
 
@@ -43,7 +41,6 @@ export default function HomePage() {
     ? "One AI workspace for the ideas, designs, and systems behind your ERLC community."
     : activeTool?.description ?? "";
 
-  const toolMessages = useMemo(() => messages, [messages]);
 
   async function sendMessage(text = input) {
     const trimmed = text.trim();
@@ -138,7 +135,7 @@ export default function HomePage() {
             <section className="workspace-panel">
               <div className="panel-topline"><div className="panel-bot"><Bot size={17}/></div><div><strong>{active === "assistant" ? "ERLC AI Assistant" : activeTool?.name}</strong><span>{active === "assistant" ? "General creator support" : "Specialized creator mode"}</span></div><div className="panel-secure"><ShieldCheck size={14}/> Private session</div></div>
               <div className="chat-area">
-                {toolMessages.length === 0 ? (
+                {messages.length === 0 ? (
                   <div className="empty-chat"><div className="empty-orb"><Sparkles size={26}/></div><h2>{active === "assistant" ? "Let's make something great." : `Let's start your ${activeTool?.tag.toLowerCase()} project.`}</h2><p>{active === "assistant" ? "Tell me what you want to create for your ERLC community, or choose a quick start below." : activeTool?.description}</p>
                     <div className="quick-start">{(active === "assistant" ? starters : [{title: "Start a new project", detail: activeTool?.description ?? "", icon: activeTool?.icon ?? Sparkles, tool: active}]).map((item) => {const Icon=item.icon;return <button key={item.title} onClick={() => sendMessage(active === "assistant" ? item.title : activeTool?.prompt ?? item.title)}><Icon size={17}/><span><strong>{item.title}</strong><small>{item.detail}</small></span><ArrowRight size={15}/></button>;})}</div>
                   </div>
