@@ -1,60 +1,35 @@
 # ERLC AI
 
-An AI-powered creator workspace for Roblox ER:LC communities and developers.
+An independent creator workspace for Roblox ER:LC communities and developers.
 
-## Product direction
+## Creator studios
 
-ERLC AI brings a general AI assistant together with focused creator studios:
+- **Clothing Studio**: uniform concepts, apparel briefs, and Roblox template guidance.
+- **ELS Studio**: emergency-lighting concepts and implementation plans for users' own Roblox experiences.
+- **Livery Studio**: vehicle graphics and fleet identity specifications.
+- **Delivery Studio**: delivery scenarios, objectives, route notes, and rewards.
+- **Developer Studio**: Roblox Studio and Luau development assistance.
+- **AI Assistant**: routes creator requests to the relevant workflow.
 
-- **Clothing Studio** — uniform concepts, apparel briefs, and Roblox template guidance.
-- **ELS Studio** — emergency lighting plans, patterns, and implementation notes.
-- **Livery Studio** — vehicle graphics and department fleet identity.
-- **Delivery Studio** — delivery scenarios, objectives, route notes, and rewards.
-- **Developer Studio** — Roblox Studio and Luau development assistance.
-- **AI Assistant** — a general chat experience that can help route requests to the right workflow.
+This project is not affiliated with Roblox or the ER:LC game.
 
-This project is an independent community tool and is not affiliated with Roblox or the ER:LC game.
+## Current architecture
 
-## Tech stack
-
-- Next.js App Router
-- React + TypeScript
-- Tailwind CSS
-- Server-side AI API route using an OpenAI-compatible chat-completions endpoint
+- Next.js App Router, React, and TypeScript.
+- A local ERLC engine in `lib/erlc-engine.ts`.
+- A server-side chat route that runs local intent matching and domain-specific response rules.
+- A health endpoint that reports the local engine status.
+- No external AI provider key is required for the v0.1 prototype.
 
 ## Run locally
 
 1. Install Node.js 20 or newer.
-2. Install dependencies:
+2. Install dependencies with `npm install`.
+3. Start the development server with `npm run dev`.
+4. Open `http://localhost:3000`.
 
-   ```bash
-   npm install
-   ```
+## Important model status
 
-3. Copy `.env.example` to `.env.local` and add your AI provider key:
+The current local engine is an early deterministic prototype, not a trained neural-network language model. It recognizes a small set of ERLC creator topics and returns structured starter guidance. The next engineering stages are a larger curated ERLC knowledge base, a safe tool registry, persistent project memory, asset-generation pipelines, evaluation tests, and eventually training and serving a model that we own.
 
-   ```env
-   AI_API_KEY=your_server_side_key
-   AI_BASE_URL=https://api.openai.com/v1
-   AI_MODEL=gpt-4o-mini
-   ```
-
-   The key must stay server-side. Do not use a `NEXT_PUBLIC_` prefix and never commit `.env.local`.
-
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open http://localhost:3000.
-
-## Deployment
-
-Import this repository into Vercel, use the default Next.js build settings, and add `AI_API_KEY`, `AI_BASE_URL`, and `AI_MODEL` under Project Settings → Environment Variables. Redeploy after adding the variables.
-
-## Current status
-
-The first UI foundation and secure server-side AI chat route are in place. The creator studios currently provide specialized prompts to the AI endpoint. Actual image generation, validated Roblox clothing template export, downloadable ELS formats, asset storage, authentication, and project history are planned next.
-
-Do not describe a generated concept as a tested or game-ready asset unless it has actually been validated in the intended Roblox workflow.
+Do not claim that an asset is exported, uploaded, installed, or tested unless that has actually happened. Do not claim access to private ER:LC servers or proprietary game systems. Respect Roblox platform rules and intellectual property.
