@@ -104,7 +104,7 @@ export default function HomePage() {
             <button className="icon-button mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu size={20}/></button>
             <div className="breadcrumb">Workspace <span>/</span> <strong>{active === "assistant" ? "AI Assistant" : activeTool?.name}</strong></div>
           </div>
-          <div className="topbar-right"><div className="status-pill"><span/> Systems ready</div><button className="help-button" onClick={() => setShowSettings(true)}><CircleHelp size={17}/><span>Help</span></button></div>
+          <div className="topbar-right"><div className="status-pill"><span/> Workspace ready</div><button className="help-button" onClick={() => setShowSettings(true)}><CircleHelp size={17}/><span>Help</span></button></div>
         </header>
 
         <div className="content-wrap">
