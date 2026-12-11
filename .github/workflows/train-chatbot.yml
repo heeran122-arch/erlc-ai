@@ -1,0 +1,37 @@
+name: Train ERLC generative chatbot
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "training/chat_examples.jsonl"
+      - "training/train_chatbot.py"
+      - "training/chat.py"
+      - "training/requirements-chatbot.txt"
+      - ".github/workflows/train-chatbot.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: training/requirements-chatbot.txt
+      - name: Install PyTorch
+        run: python -m pip install -r training/requirements-chatbot.txt
+      - name: Train tiny generative model
+        run: python training/train_chatbot.py
+      - name: Upload model and vocabulary
+        uses: actions/upload-artifact@v4
+        with:
+          name: erlc-tiny-generative-chatbot
+          path: |
+            training/artifacts/erlc-tiny-chatbot.pt
+            training/artifacts/vocab.json
+          retention-days: 14
