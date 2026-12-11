@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
+const allowedTools = new Set(["assistant", "clothing", "els", "livery", "delivery", "developer"]);
 
 const systemPrompt = `You are ERLC AI, a focused creative and development assistant for creators who make content for Roblox Emergency Response: Liberty County (ER:LC) communities and related Roblox experiences.
 
@@ -19,10 +20,10 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const messages = body?.messages as ChatMessage[] | undefined;
-    const tool = typeof body?.tool === "string" ? body.tool : "assistant";
+    const tool = typeof body?.tool === "string" && allowedTools.has(body.tool) ? body.tool : "assistant";
 
-    if (!Array.isArray(messages) || messages.length === 0 || messages.length > 30) {
-      return NextResponse.json({ error: "Send between 1 and 30 chat messages." }, { status: 400 });
+    if (!Array.isArray(messages) || messages.length === 0 || messages.length > 20) {
+      return NextResponse.json({ error: "Send between 1 and 20 chat messages." }, { status: 400 });
     }
 
     const validMessages = messages.filter(
@@ -31,11 +32,12 @@ export async function POST(request: NextRequest) {
         (message.role === "user" || message.role === "assistant") &&
         typeof message.content === "string" &&
         message.content.trim().length > 0 &&
-        message.content.length <= 12000
+        message.content.length <= 8000
     );
 
-    if (validMessages.length !== messages.length) {
-      return NextResponse.json({ error: "One or more messages are invalid." }, { status: 400 });
+    const totalCharacters = validMessages.reduce((total, message) => total + message.content.length, 0);
+    if (validMessages.length !== messages.length || totalCharacters > 20000) {
+      return NextResponse.json({ error: "Your conversation is too long or contains an invalid message." }, { status: 400 });
     }
 
     const apiKey = process.env.AI_API_KEY;
@@ -61,6 +63,7 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         model,
         temperature: 0.7,
+        max_tokens: 1400,
         messages: [
           { role: "system", content: `${systemPrompt}\n\nCurrent workspace: ${toolContext}` },
           ...validMessages,
